@@ -94,3 +94,11 @@ test('encode within browser context', function (t) {
   t.matchSnapshot(e)
   t.end()
 })
+
+test('a lone quote character is a value, not an empty quoted string', function (t) {
+  t.same(i.decode("a='"), { a: "'" })
+  t.same(i.decode('a="'), { a: '"' })
+  t.same(i.decode(i.encode({ a: "'" })), { a: "'" })
+  t.same(i.decode(i.encode({ a: '"' })), { a: '"' })
+  t.end()
+})
