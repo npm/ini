@@ -94,3 +94,15 @@ test('encode within browser context', function (t) {
   t.matchSnapshot(e)
   t.end()
 })
+
+test('string values that look like literals round-trip as strings', function (t) {
+  const obj = { a: 'true', b: 'false', c: 'null', d: ['true', 'null'] }
+  t.same(i.decode(i.encode(obj)), obj)
+  t.same(i.decode('a="true"\nb=true\nc="null"\nd=null'), {
+    a: 'true',
+    b: true,
+    c: 'null',
+    d: null,
+  })
+  t.end()
+})
