@@ -94,3 +94,12 @@ test('encode within browser context', function (t) {
   t.matchSnapshot(e)
   t.end()
 })
+
+test('single-quoted keys remain strings', function (t) {
+  t.equal(i.parse("'null'=1").null, '1')
+  t.equal(i.parse("'null'").null, true)
+  t.equal(i.parse("'[1]'=a")['[1]'], 'a')
+  t.equal(i.parse(`'{"a":1}'=b`)['{"a":1}'], 'b')
+  t.same(i.parse("'42'=a\n'42'=b", { bracketedArray: false })['42'], ['a', 'b'])
+  t.end()
+})
